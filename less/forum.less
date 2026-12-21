@@ -1,0 +1,228 @@
+// Lookout member pages. The hero band is deliberately dark in every theme (it carries its own
+// colours); everything below it uses the forum's custom properties so themes and dark mode carry over.
+// White text appears only on the hero's own dark background, never on theme surfaces.
+// Link rules are prefixed with html:not(#x-hi) to beat link-recolouring themes (Bespoke light: 0,3,1).
+
+@lk-up: #22c55e;
+@lk-down: #f43f5e;
+@lk-warn: #f59e0b;
+@lk-hero: #17181b;
+@lk-hero-ink: #f2f2f3;      // hero text
+@lk-hero-soft: #c9ccd1;     // hero secondary text (11.0:1 on @lk-hero; ink 15.9:1)
+
+.App--lookout .Hero { display: none; }
+
+.Lookout-hero {
+  background: @lk-hero;
+  color: @lk-hero-ink;
+  padding: 30px 0 78px;
+  margin-bottom: -50px;
+
+  &--short { padding: 22px 0 72px; }
+
+  .container { position: relative; }
+}
+// A breadcrumb bar (our Waymark) renders between the hero and the content, so the hero's negative
+// bottom margin puts it on the dark band: it takes the hero's ink, never the theme's (dark-on-dark
+// in light themes otherwise). html:not(#x-hi) beats link-recolouring themes.
+html:not(#x-hi) .LookoutPage .Page-hero + .Waymark {
+  color: @lk-hero-soft;
+  .Waymark-link, .Waymark-moreButton { color: @lk-hero-soft; }
+  .Waymark-link:hover, .Waymark-link:focus, .Waymark-moreButton:hover, .Waymark-moreButton:focus-visible { color: @lk-hero-ink; }
+  .Waymark-current, .Waymark-current--section { color: @lk-hero-ink; }
+  .Waymark-list > li + li::before { color: @lk-hero-soft; }
+}
+
+.Lookout-heroInner { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; }
+.Lookout-heroText { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.Lookout-heroTitle { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; }
+.Lookout-heroLead { margin: 0; color: @lk-hero-soft; font-size: 15px; line-height: 1.55; max-width: 620px; overflow-wrap: anywhere; }
+html:not(#x-hi) .Lookout-back { color: #c9ccd1; font-size: 14px; text-decoration: none; display: inline-block; margin-bottom: 12px; }
+html:not(#x-hi) .Lookout-back:hover { color: #fff; }
+html:not(#x-hi) .Button.Lookout-heroButton { background: #fff; color: @lk-hero; font-weight: 700; border-radius: 12px; padding: 12px 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.Lookout-ring { flex: 0 0 auto; }
+.Lookout-ringPct { fill: #fff; font-weight: 800; font-size: 24px; }
+.Lookout-ringSub { fill: #a2a5ab; font-size: 12px; }
+
+.Lookout-live {
+  display: inline-flex; align-items: center; gap: 10px; color: #86efac;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  .Lookout-pulse { background: @lk-up; }
+  &--bad { color: #fda4b4; .Lookout-pulse { background: @lk-down; animation-name: lk-pulse-bad; } }
+}
+.Lookout-pulse { width: 10px; height: 10px; border-radius: 50%; background: @lk-up; animation: lk-pulse 2s ease-out infinite; }
+@keyframes lk-pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+@keyframes lk-pulse-bad { 0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, .6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); } }
+@media (prefers-reduced-motion: reduce) { .Lookout-pulse { animation: none; } .Lookout-card { transition: none; } }
+
+.Lookout-steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.Lookout-step {
+  display: inline-flex; align-items: center; gap: 8px; padding-block: 6px; padding-inline: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  &--on { background: #fff; color: @lk-hero; .Lookout-stepNum { background: @lk-hero; color: #fff; } }
+  &--done { background: @lk-up; color: #052e14; .Lookout-stepNum { background: #052e14; color: @lk-up; } }
+  &--off { background: #2c2e33; color: #c9ccd1; .Lookout-stepNum { background: #3d4044; color: #fff; } }
+}
+.Lookout-stepNum { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+
+.Lookout-monitorHead { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.Lookout-monitorTitle { flex: 1 1 280px; min-width: 0; }
+.Lookout-heroActions { display: flex; flex-wrap: wrap; gap: 8px; }
+html:not(#x-hi) .Button.Lookout-ghost { background: #232428; color: #f2f2f3; border: 1px solid #3d4044; }
+.Lookout-statusChip {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  &--up { background: #0f2a1a; color: #bbf7d0; border: 1px solid #1f5135; }
+  &--down { background: #3a1119; color: #ffd5dc; border: 1px solid #6b1b2b; .Lookout-pulse { background: @lk-down; animation-name: lk-pulse-bad; } }
+  &--warn { background: #3a2a0c; color: #fde68a; border: 1px solid #6b4f12; .Lookout-pulse { background: @lk-warn; } }
+  &--muted { background: #232428; color: #c9ccd1; border: 1px solid #3d4044; .Lookout-pulse { background: #a2a5ab; animation: none; } }
+}
+
+// --- body (theme-aware) ---
+.Lookout-dash, .Lookout-form { position: relative; display: flex; flex-direction: column; gap: 20px; padding-bottom: 30px; min-width: 0; }
+.Lookout-form { max-width: 860px; }
+.Lookout-panel, .Lookout-stat, .Lookout-card, .Lookout-empty {
+  background: var(--body-bg); color: var(--text-color); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16, 17, 19, .06), 0 10px 28px rgba(16, 17, 19, .09);
+}
+.Lookout-panel { padding: 22px; min-width: 0; h2 { margin: 0 0 12px; font-size: 18px; color: var(--text-color); } &--warn { border: 1px solid fade(@lk-warn, 50%); } &--bad { border: 1px solid fade(@lk-down, 45%); } }
+.Lookout-panelHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; h2 { margin: 0; } span { color: var(--muted-color); font-size: 13px; } }
+.Lookout-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.Lookout-stat { display: flex; align-items: center; gap: 12px; padding: 16px 18px; min-width: 0; }
+.Lookout-statIcon { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.Lookout-stat--up .Lookout-statIcon { background: fade(@lk-up, 15%); color: #16a34a; }
+.Lookout-stat--down .Lookout-statIcon { background: fade(@lk-down, 14%); color: #e11d48; }
+.Lookout-stat--warn .Lookout-statIcon { background: fade(@lk-warn, 18%); color: #d97706; }
+.Lookout-stat--info .Lookout-statIcon { background: fade(#6366f1, 15%); color: #6366f1; }
+.Lookout-statLabel { font-size: 13px; color: var(--muted-color); font-weight: 600; }
+.Lookout-statValue { font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--text-color); white-space: nowrap; }
+
+.Lookout-sectionHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; h2 { margin: 6px 0 0; font-size: 21px; color: var(--text-color); } span { color: var(--muted-color); font-size: 14px; } }
+.Lookout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(~"min(300px, 100%)", 1fr)); gap: 16px; }
+html:not(#x-hi) a.Lookout-card {
+  display: flex; flex-direction: column; gap: 12px; padding: 18px; text-decoration: none; color: var(--text-color); min-width: 0;
+  transition: transform .15s ease, box-shadow .15s ease; border: 1px solid transparent;
+  &:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16, 17, 19, .07), 0 16px 32px rgba(16, 17, 19, .13); }
+  &.Lookout-card--down { border-color: fade(@lk-down, 40%); background: ~"color-mix(in srgb, var(--body-bg) 94%, #f43f5e)"; }
+  &.Lookout-card--warn { border-color: fade(@lk-warn, 40%); }
+}
+.Lookout-cardHead { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.Lookout-cardTitle { flex: 1 1 auto; min-width: 0; }
+.Lookout-cardName { font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-color); }
+.Lookout-cardHost { color: var(--muted-color); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Lookout-cardFoot { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted-color); strong { color: var(--text-color); } }
+.Lookout-tile { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 18px; &--big { width: 56px; height: 56px; font-size: 24px; border-radius: 16px; } }
+
+.Lookout-pill {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  &--up { background: fade(@lk-up, 16%); color: #15803d; .Lookout-dot { background: @lk-up; } }
+  &--down { background: fade(@lk-down, 15%); color: #be123c; .Lookout-dot { background: @lk-down; } }
+  &--warn { background: fade(@lk-warn, 18%); color: #b45309; .Lookout-dot { background: @lk-warn; } }
+  &--muted { background: var(--control-bg); color: var(--muted-color); .Lookout-dot { background: var(--muted-color); } }
+}
+html[data-theme^="dark"] .Lookout-pill { &--up { color: #86efac; } &--down { color: #fda4b4; } &--warn { color: #fcd34d; } }
+.Lookout-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; &--up { background: @lk-up; } &--down { background: @lk-down; } }
+
+.Lookout-bars { display: flex; gap: 2px; min-width: 0; }
+.Lookout-bar { flex: 1 1 0; min-width: 0; height: 18px; border-radius: 3px; &--u { background: @lk-up; } &--w { background: @lk-warn; } &--d { background: @lk-down; } &--n { background: var(--control-bg); } }
+
+html:not(#x-hi) a.Lookout-addCard {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 160px; border-radius: 16px;
+  border: 2px dashed var(--control-bg); color: var(--muted-color); font-weight: 600; text-decoration: none;
+  &:hover { border-color: var(--muted-color); color: var(--text-color); }
+}
+.Lookout-addIcon { width: 44px; height: 44px; border-radius: 50%; background: var(--body-bg); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(16, 17, 19, .1); }
+.Lookout-empty { padding: 40px 24px; text-align: center; > .icon { font-size: 34px; color: var(--muted-color); } h3 { color: var(--text-color); } p { color: var(--muted-color); } }
+.Lookout-footerRow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: var(--muted-color); font-size: 13px; }
+
+// --- forms ---
+.Lookout-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.Lookout-kind {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; text-align: start; cursor: pointer; min-height: 44px;
+  background: var(--body-bg); color: var(--text-color); border: 2px solid var(--control-bg); font: inherit;
+  &.is-on { border-color: #7c3aed; box-shadow: 0 8px 20px rgba(124, 58, 237, .18); }
+}
+.Lookout-kindText { display: flex; flex-direction: column; gap: 3px; min-width: 0; span { font-size: 13px; color: var(--muted-color); line-height: 1.4; } }
+.Lookout-kindIcon {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  &--flarum { background: fade(#7c3aed, 15%); color: #7c3aed; } &--http { background: fade(#2563eb, 14%); color: #2563eb; }
+  &--heartbeat { background: fade(#e11d48, 13%); color: #e11d48; } &--tcp { background: fade(#16a34a, 14%); color: #16a34a; }
+  &--discord { background: fade(#5865f2, 15%); color: #5865f2; }
+}
+.Lookout-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; flex: 1 1 240px; min-width: 0; > span { font-weight: 600; font-size: 14px; color: var(--text-color); } &--small { flex: 0 1 160px; } }
+.Lookout-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.Lookout-help { color: var(--muted-color); font-size: 13px; margin: 0 0 10px; }
+.Lookout-error { color: #be123c; font-weight: 600; margin: 8px 0; }
+html[data-theme^="dark"] .Lookout-error { color: #fda4b4; }
+.Lookout-ok { color: #15803d; font-weight: 700; }
+html[data-theme^="dark"] .Lookout-ok { color: #86efac; }
+.Lookout-actions--center { justify-content: center; }
+.Lookout-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+html:not(#x-hi) .Button.Lookout-go { background: @lk-up; color: #052e14; font-weight: 700; box-shadow: 0 10px 24px rgba(34, 197, 94, .3); }
+.Lookout-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.Lookout-tab {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px;
+  border: 2px solid var(--control-bg); background: var(--body-bg); color: var(--text-color);
+  &.is-on { background: @lk-hero; border-color: @lk-hero; color: #fff; }
+}
+.Lookout-code {
+  background: @lk-hero; color: #e4e5e7; border-radius: 12px; padding: 16px; margin-bottom: 10px;
+  strong { color: #fff; } p { color: #c9ccd1; margin: 6px 0 10px; }
+  pre { margin: 0; background: #0d0e10; color: #86efac; border: 1px solid #2c2e33; border-radius: 8px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+}
+.Lookout-pre { background: var(--control-bg); color: var(--text-color); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.Lookout-domain { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--control-bg);
+  h3 { margin: 0 0 4px; font-size: 15px; color: var(--text-color); }
+}
+.Lookout-domainRecord { display: block; white-space: normal; overflow-wrap: anywhere; margin: 0 0 8px; padding: 8px 10px; border-radius: 4px; font-size: 13px; background: var(--control-bg); color: var(--control-color); }
+.Lookout-domainState { margin: 8px 0; font-weight: 600; color: var(--text-color);
+  &::before { content: ""; display: inline-block; inline-size: 8px; block-size: 8px; border-radius: 50%; margin-inline-end: 8px; background: var(--muted-color); vertical-align: middle; }
+  &--up::before { background: #15803d; }
+  &--warn::before { background: #b45309; }
+  &--down::before { background: #be123c; }
+  .Lookout-help { display: block; font-weight: 400; margin: 4px 0 0; }
+}
+.Lookout-badge { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--control-bg);
+  h3 { margin: 0 0 4px; font-size: 15px; color: var(--text-color); }
+  // a 36px FormControl with 8px padding leaves a 24px line 20px: a select clips its text (inputs center it)
+  select.FormControl { padding-block: 4px; }
+}
+.Lookout-badgeColors { align-items: center; gap: 16px; input[type="color"] { inline-size: 36px; block-size: 28px; padding: 0; border: 0; background: none; cursor: pointer; } }
+.Lookout-badgePreview { margin: 12px 0; min-block-size: 20px; img { display: block; max-inline-size: 100%; } }
+.Lookout-badgeSnippet { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; min-width: 0;
+  code { flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 6px 8px; border-radius: 4px; font-size: 12px; background: var(--control-bg); color: var(--control-color); }
+  .Button { flex: 0 0 auto; min-inline-size: 10.5em; }
+}
+.Lookout-slug { display: flex; align-items: center; gap: 6px; min-width: 0; > span { color: var(--muted-color); font-size: 13px; white-space: nowrap; } input { min-width: 0; } }
+.Lookout-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.Lookout-check { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--text-color); }
+// wraps: on a phone the buttons drop below the text instead of covering it (relay rows carry three)
+.Lookout-channel { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--control-bg); min-width: 0; }
+.Lookout-channelText { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; strong { overflow-wrap: anywhere; } span { color: var(--muted-color); font-size: 13px; overflow-wrap: anywhere; } }
+
+// --- monitor page ---
+.Lookout-split { display: flex; flex-wrap: wrap; gap: 20px; > .Lookout-chartPanel { flex: 999 1 460px; } > .Lookout-side { flex: 1 1 260px; display: flex; flex-direction: column; gap: 16px; min-width: 0; } }
+.Lookout-chart { width: 100%; height: 170px; display: block; }
+.Lookout-chartFail { fill: fade(@lk-down, 22%); }
+.Lookout-median { text-align: end; color: var(--muted-color); font-size: 13px; strong { color: var(--text-color); font-size: 20px; } }
+.Lookout-label { color: var(--muted-color); font-size: 13px; font-weight: 600; }
+.Lookout-big { font-size: 26px; font-weight: 800; color: var(--text-color); margin-bottom: 10px; &.is-warn { color: #d97706; } }
+.Lookout-meter { height: 8px; border-radius: 99px; background: var(--control-bg); overflow: hidden; span { display: block; height: 100%; border-radius: 99px; background: @lk-up; &.is-warn { background: @lk-warn; } } }
+.Lookout-saw { font-size: 15px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+.Lookout-incident { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--control-bg); font-size: 14px; .Lookout-help { margin: 0; } }
+.Lookout-incidentWhen { color: var(--muted-color); min-width: 150px; }
+.Lookout-incidentWhat { flex: 1 1 220px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.Lookout-incidentLen { padding: 3px 10px; border-radius: 999px; background: var(--control-bg); font-weight: 700; font-size: 12px; }
+
+@media (max-width: 767px) {
+  .Lookout-hero { padding: 20px 0 70px; }
+  .Lookout-heroInner { gap: 18px; }
+  .Lookout-ring { width: 96px; height: 96px; }
+  .Lookout-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .Lookout-kinds { grid-template-columns: minmax(0, 1fr); }
+  .Lookout-statValue { font-size: 22px; }
+}
+.Lookout-notices { display: flex; flex-direction: column; gap: 20px; &:empty { display: none; } }
+
+// Right-to-left: the start arrow points the reading direction.
+.Lookout-go:dir(rtl) .fa-arrow-right {
+  transform: scaleX(-1);
+}
