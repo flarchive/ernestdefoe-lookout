@@ -1,0 +1,1 @@
+{"screens":[{"name":"lookout-dashboard","path":"/lookout","user":"member"},{"name":"lookout-add","path":"/lookout/add","user":"member"},{"name":"lookout-settings","path":"/lookout/settings","user":"member"},{"name":"admin","path":"/admin#/extension/ernestdefoe-lookout","user":"admin"}]}
