@@ -1,0 +1,302 @@
+ernestdefoe-lookout:
+  admin:
+    settings:
+      open: Open to members and guests
+      open_help: Off keeps Lookout hidden (no sidebar link, pages say not found) from everyone without the Use Lookout permission, for example before a launch.
+    permissions:
+      use: Use Lookout (uptime monitoring)
+      staff: Lookout staff (our own sites, no plan limits)
+      pro: Lookout Pro (50 monitors, 1-minute checks, 5 status pages)
+
+  forum:
+    not_found:
+      title: Not found
+      text: The page you requested could not be found.
+    relays:
+      title: Community checks
+      help: Help confirm outages for other forums. Install the free Lookout Relay extension on your forum, add the forum here, then paste the key into the extension's settings. Your forum is asked only while a site looks down, and never more than its per-minute limit.
+      url: Your forum's address
+      add: Add forum
+      key_once: "Paste this key into Lookout Relay's settings on your forum. It is shown only once:\n{key}"
+      turn_on: Turn on
+      turn_off: Turn off
+      new_key: New key
+      revoke: Revoke
+      test: "test relay (one of our own forums: never counted as a second opinion)"
+      status:
+        pending: Waiting for your forum to answer
+        active: Helping
+        failing: Can't reach it
+        dropped: Not used (its answers disagreed with other checks too often)
+        off: Turned off
+        revoked: Revoked by Lookout staff
+    nav:
+      lookout: Lookout
+    unavailable:
+      title: Lookout is taking a short break
+      text: This page will be back in a few minutes. The rest of the forum works as usual.
+    guest:
+      title: Know when your forum goes down
+      text: Lookout watches your forum or site and tells you the moment it stops answering, confirmed from two locations. It's free with an ernestdefoe.online account.
+      sign_up: Sign up
+      log_in: Log in
+    dashboard:
+      title: Your monitors
+      live: "Live · updated {time}"
+      all_good: Everything is up
+      summary: "{down} down, {look} need a look"
+      lead: Every failure is checked again from a second location before we alert you, so you only hear about real problems.
+      add: Add a site
+      add_another: "Add a site ({used} of {max})"
+      empty_title: Nothing watched yet
+      empty_text: Add your forum or site and we’ll tell you the moment it stops answering.
+      stat_up: Up
+      stat_down: Down
+      stat_look: Needs a look
+      stat_ms: Avg response
+      ring_label: "{pct} uptime · 24 hours"
+      plan: "{used} of {max} monitors · checked every {minutes} minutes"
+      alerts_only: Lookout only sends alerts. It never changes anything on your site.
+      settings: Alerts and status page
+    state:
+      up: Up
+      down: Down
+      suspect: Checking…
+      confirming: Confirming…
+      blocked: Blocked by firewall
+      new: Starting
+      paused: Paused
+      plan_paused: Paused (over your plan)
+      unverified: Not verified
+      degraded: IPv6 problem
+    types:
+      flarum: Flarum forum
+      http: Website
+      tcp: Port
+      heartbeat: Heartbeat
+    add:
+      community: Community checks
+      community_help: During a suspected outage, volunteer forums may check this address once to confirm it.
+      title: Add a site
+      back: ← Your monitors
+      step1: What should we watch?
+      step2: Show us it’s your site
+      step3: Who hears about it
+      name: Name
+      name_placeholder: My forum
+      address: Address
+      keyword: A word that must be on the page (optional)
+      host: Host
+      port: Port
+      kind_flarum: The page plus Flarum’s API, which can break while the page still loads
+      kind_http: The status code, and optionally a word that must be on the page
+      kind_tcp: A server port answers (not port 25)
+      kind_heartbeat: Your cron job pings us; we alert when it goes quiet
+      every: Check every (minutes)
+      every_heartbeat: Expect a ping every (minutes)
+      free_extras: Every website also gets SSL certificate expiry warnings, free.
+      verify_lead: We only check sites their owners have proved are theirs, so nobody can use Lookout to flood someone else’s site.
+      method_dns: DNS record
+      method_file: Upload a file
+      method_meta: Meta tag
+      dns_title: Add a TXT record at your DNS provider
+      dns_text: It can take a few minutes to show up. Keep it, we re-check it now and then.
+      file_title: Put a small text file on your site
+      file_text: Create this file in your site’s public folder so it opens in a browser.
+      meta_title: Add a tag to your home page’s head
+      meta_text: "In Flarum: Admin → Appearance → Custom header."
+      check_now: Check now
+      checking: Checking…
+      verified: "Verified: {domain} is yours"
+      staff_ok: Lookout staff site, nothing to verify.
+      heartbeat_ok: Heartbeats come to us, nothing to verify.
+      alerts_text: Alerts go to your email and as a forum notification (your notification settings decide). Add Discord or a webhook in Alerts and status page.
+      start: Start watching
+    monitor:
+      community_on: "Community checks: on"
+      community_off: "Community checks: off"
+      back: ← Your monitors
+      down_for: "Down for {time}"
+      up_for: "Up for {time}"
+      what_we_saw: What we saw
+      response: Response time
+      last24: last 24 hours
+      median: median
+      uptime: "Uptime, 24 hours"
+      cert: SSL certificate
+      cert_days: "{days} days"
+      incidents: Incidents
+      no_incidents: No incidents yet.
+      ongoing: ongoing
+      confirmed: confirmed from 2 locations
+      one_location: one location only
+      pause: Pause
+      resume: Resume
+      delete: Delete
+      delete_confirm: Delete this monitor and its history? This can’t be undone.
+      heartbeat_url: Your ping address
+      heartbeat_help: "Call it from your job when it finishes, e.g. curl -fsS {url}"
+      waiting_verify: This monitor starts as soon as its domain is verified.
+    home:
+      guest_title: Know when your forum goes down
+      guest_lead: Lookout watches your Flarum forum or website and tells you when it stops answering. Every failure is checked again before you're alerted, so you hear about real outages, not blips.
+      f1_title: Checks Flarum properly.
+      f1_text: The page and its API, which can break while the page still loads.
+      f2_title: Confirmed alerts.
+      f2_text: Email, forum notifications, Discord and webhooks, once a second location agrees.
+      f3_title: A public status page.
+      f3_text: 90 days of uptime, and a badge for your forum or README.
+      example: Example
+      demo_forum: My Forum status
+      demo_all_up: All systems operational
+      demo_monitor: My Forum
+      demo_up: Up
+      demo_90: 90 days ago
+      demo_today: Today
+      demo_response: "Response time: 182 ms"
+      demo_checked: Checked 1 minute ago
+      try: Try it free
+      how: How it works
+      member_title: Your Lookout dashboard
+      member_lead: Check your sites, see recent incidents, and manage alerts and your status page.
+      open: Open Lookout
+      add: Add a site
+    settings:
+      title: Alerts and status page
+      channels: Discord and webhooks
+      channels_help: Email and forum notifications follow your notification settings. Add more places here.
+      add_discord: Add a Discord webhook
+      add_webhook: Add a webhook
+      url: Webhook link
+      add: Add
+      remove: Remove
+      secret_once: "Your signing secret (shown once): {secret}"
+      status_page: Status page
+      status_help: A page your members can check when something seems wrong.
+      slug: Address
+      page_title: Title
+      public: Public
+      monitors_on_page: Monitors on the page
+      save: Save
+      saved: Saved
+      domain:
+        title: Your own domain
+        pro_only: "Pro: show this page at your own address, like status.myforum.com."
+        label: Domain
+        placeholder: status.myforum.com
+        help: "Add this DNS record at your domain's DNS host, then save:"
+        record: "CNAME {host} → {target}"
+        proxy_note: "If your DNS is on Cloudflare, set the record to DNS only (grey cloud): proxied records aren't supported yet."
+        ct_note: Certificates are public records, so the name you choose here can be seen by anyone.
+        remove: Remove domain
+        retry: Try again
+        state_waiting_dns: Waiting for the DNS record
+        state_issuing: Getting a certificate…
+        state_live: "Live at {host}"
+        state_failed: Not set up
+        state_lapsed: "Pro has ended: visitors to {host} are sent to your free address for 30 days"
+        state_expired: Turned off (Pro ended)
+        state_detached: Turned off
+        detail_dns_missing: We can't find a DNS record for this name yet. New records can take a few minutes.
+        detail_dns_elsewhere: "The record points somewhere else. It should be a CNAME to {target}."
+        detail_dns_proxied: "The record is proxied by Cloudflare. Switch it to DNS only (grey cloud)."
+        detail_caa: "Your domain's CAA record doesn't allow Let's Encrypt. Add: 0 issue \"letsencrypt.org\""
+        detail_acme_failed: "Let's Encrypt couldn't confirm the name. Check that the CNAME points to {target}."
+        detail_acme_rate_limited: Let's Encrypt asked us to slow down. We'll try again soon.
+        detail_nginx_failed: Something went wrong on our side. We'll try again; if it keeps happening, ask in the Lookout support thread.
+        detail_gone: The CNAME record was removed, so the domain was turned off.
+        detail_host_in_use: This address is already in use on our server, so it can't be used for a status page. Choose another subdomain.
+      badge:
+        title: Status badge
+        help: A small badge for a forum post, a README or your site's footer. It shows up or down and the last 30 days of uptime.
+        style: Shape
+        style_flat: Flat
+        style_rounded: Rounded
+        style_square: Square
+        theme: Colors
+        theme_default: Default
+        theme_dark: Dark
+        theme_light: Light
+        theme_mono: Monochrome
+        theme_blue: Blue and orange
+        label: Label
+        custom_colors: Choose my own colors
+        up_color: When up
+        down_color: When down
+        contrast_note: The text turns black or white, whichever is easier to read on your color.
+        copy_link: Copy link
+        copy_markdown: Copy Markdown
+        copy_html: Copy HTML
+        copied: Copied
+    notifications:
+      alert_preference: One of my Lookout monitors goes down or comes back
+      down: "{name} is down"
+      down_one_location: "{name} is down (seen from one location)"
+      recovered: "{name} is back up"
+      degraded: "{name} answers over IPv4 but not IPv6"
+      blocked: "{name}: our checks are blocked by its firewall"
+      unblocked: "{name}: our checks get through again"
+      heartbeat_missed: "{name}: no heartbeat arrived"
+      ssl_expiring: "{name}: SSL certificate expires soon"
+
+  lib:
+    block_name: Lookout (uptime monitoring)
+    gdpr:
+      export_description: "Your Lookout monitors, verified domains, alert places (masked), status pages, community-check forums and incidents."
+      delete_description: "All of your Lookout data is deleted: monitors and their history, domains, alert places, status pages and community-check forums. Lookout stops checking your sites."
+
+  api:
+    url_full: Enter a full address, starting with https://
+    url_scheme: Only http:// and https:// addresses can be checked.
+    url_credentials: Leave the user name and password out of the address.
+    url_port: Websites can be checked on ports 80, 443, 8080 and 8443.
+    tcp_port25: Port 25 can’t be checked (it’s blocked for mail abuse). Use 465 or 587 for a mail server.
+    tcp_port_list: That port isn’t on the list we check.
+    host_domain: Enter a domain name, like forum.example.com.
+    host_ip: Use the site’s domain name, not an IP address.
+    host_public: That isn’t a public domain name.
+    host_own: "Sites on {forum}’s own domains can’t be added."
+    plan_full: "You’re using all {max} monitors on your plan. Remove one to add another."
+    plan_full_resume: "{max} monitors are already running on your plan. Pause or remove one first."
+    relay_cap: "You can offer up to {max} forums for community checks."
+    relay_https: The forum's address must start with https://
+    relay_not_yours: "Verify the forum's domain first (Domains, above): you can only offer a forum you own."
+    domain_taken: You’ve already added that domain.
+    domain_cap: That’s the most domains one account can add.
+    check_wait: We just checked. Try again in half a minute.
+    channel_cap: That’s the most alert channels one account can add.
+    discord_url: "Paste the webhook link from Discord: Server Settings → Integrations → Webhooks → Copy Webhook URL."
+    webhook_https: Webhooks must use https://.
+    page_cap: "Your plan includes {max} status page(s)."
+    slug_taken: That address is taken. Try another.
+    custom_domain_pro: Your own domain for a status page is part of Lookout Pro.
+    custom_domain_invalid: "Enter a subdomain, like status.myforum.com (a bare domain like myforum.com can't take a CNAME)."
+    custom_domain_ours: That domain belongs to ernestdefoe.online.
+    custom_domain_unverified: Verify the domain in Lookout first (Add a site, then Show us it's your site). Then use a subdomain of it here.
+    custom_domain_taken: Another status page already uses that domain.
+    custom_domain_in_use: That address is already in use on our server. Choose another subdomain.
+    custom_domain_too_many: "You can change custom domains {max} times a day. Try again tomorrow."
+
+  email:
+    subject:
+      down: "Down: {name}"
+      down_one_location: "Down: {name} (seen from one location)"
+      recovered: "Back up: {name}"
+      degraded: "IPv6 problem: {name}"
+      blocked: "Checks blocked: {name}"
+      unblocked: "Checks get through again: {name}"
+      heartbeat_missed: "No heartbeat: {name}"
+      ssl_expiring: "SSL certificate expiring: {name}"
+    lead:
+      down: "{name} ({where}) stopped answering properly. We checked it 3 times and confirmed it from a second location."
+      down_one_location: "{name} ({where}) stopped answering properly. Our second location didn’t answer, so this was seen from one place only."
+      recovered: "{name} ({where}) is answering again."
+      degraded: "{name} ({where}) answers over IPv4 but not over IPv6. Visitors on IPv6 may not reach it."
+      blocked: "{name} ({where}) is refusing our checker or asking it for a browser challenge, so we can’t tell whether it’s up. We’ll check less often until it lets us through. Allow-list LookoutBot in your firewall."
+      unblocked: "{name} ({where}) lets our checks through again."
+      heartbeat_missed: "{name} didn’t ping us in time. The job that sends it may have stopped."
+      ssl_expiring: "The SSL certificate for {name} ({where}) expires soon."
+    what_we_saw: "What we saw:"
+    when: "When: {time}"
+    open: See what we saw
+    alerts_only: Lookout only watches. It never changes anything on your site.

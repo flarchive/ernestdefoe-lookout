@@ -1,0 +1,24 @@
+includes:
+    - vendor/flarum/phpstan/extension.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    # One process: flarum/phpstan's bootstrap installs a test forum the first time it runs, and
+    # parallel workers would each start that install at once.
+    parallel:
+        maximumNumberOfProcesses: 1
+    level: max
+    paths:
+        - extend.php
+        - src
+    # Page Builder's classes exist only when Page Builder is installed (extend.php registers the block
+    # inside Extend\Conditional), so its block class and that one extender line are left out.
+    excludePaths:
+        - src/PageBuilder
+    ignoreErrors:
+        -
+            message: '#ErnestDefoe\\PageBuilder\\Extend\\PageBuilderBlock#'
+            path: extend.php
+    strictRules:
+        # Eloquent builders forward static-looking methods through __call: every query trips this.
+        dynamicCallOnStaticMethod: false
